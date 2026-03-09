@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pacific Ocean – Map</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #020617;
+    color: #e0f2fe;
+}
+
+header {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(to bottom, #0c4a6e, #020617);
+}
+
+section {
+    padding: 40px;
+}
+
+.map-card {
+    background: rgba(2, 6, 23, 0.9);
+    border: 1px solid #0ea5e9;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 30px;
+    animation: fade 0.8s ease;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+iframe {
+    width: 100%;
+    height: 420px;
+    border-radius: 15px;
+    border: none;
+}
+
+h2 {
+    color: #7dd3fc;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+button {
+    padding: 10px 22px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    margin: 6px;
+}
+
+.info-btn {
+    background: #38bdf8;
+    color: black;
+}
+
+.home-btn {
+    background: #ef4444;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🗺 Pacific Ocean Map</h1>
+    <p>Mariana Trench & surrounding deep-sea zones</p>
+</header>
+
+<section>
+
+<div class="map-card">
+    <h2> Pacific Ocean & Mariana Trench</h2>
+    <iframe src="https://www.google.com/maps?q=Mariana+Trench&output=embed"></iframe>
+</div>
+
+<div class="map-card">
+    <h2> Key Locations</h2>
+    <ul>
+        <li>Mariana Trench</li>
+        <li>Challenger Deep</li>
+        <li>Guam</li>
+        <li>Western Pacific Ocean</li>
+    </ul>
+</div>
+
+<div class="map-card">
+    <h2> Deep-Sea Zones</h2>
+    <ul>
+        <li>Midnight Zone</li>
+        <li>Abyssal Zone</li>
+        <li>Hadal Zone</li>
+    </ul>
+</div>
+
+<div style="text-align:center;">
+    <button class="info-btn" onclick="location.href='pacific.html'">⬅ Back to Info</button>
+    <button class="home-btn" onclick="location.href='index.html'"> Back to Home</button>
+</div>
+
+</section>
+
+</body>
+</html>

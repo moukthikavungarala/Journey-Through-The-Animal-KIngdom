@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Antarctica – Map</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #020617;
+    color: white;
+}
+
+header {
+    padding: 35px;
+    text-align: center;
+    background: linear-gradient(to right, #0f172a, #1e3a8a);
+}
+
+section {
+    padding: 40px;
+}
+
+.map-card {
+    background: #020617;
+    border: 1px solid #1e3a8a;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+iframe {
+    width: 100%;
+    height: 400px;
+    border-radius: 15px;
+    border: none;
+}
+
+h2 {
+    color: #93c5fd;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+.btn-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.info-btn {
+    background: #3b82f6;
+    color: white;
+}
+
+.home-btn {
+    background: #ef4444;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🗺 Antarctica Map</h1>
+    <p>Research stations, wildlife zones, and routes</p>
+</header>
+
+<section>
+
+<div class="map-card">
+    <h2> Antarctica – Interactive Map</h2>
+    <iframe src="https://www.google.com/maps?q=Antarctica&output=embed"></iframe>
+</div>
+
+<div class="map-card">
+    <h2> Key Locations</h2>
+    <ul>
+        <li>Antarctic Peninsula</li>
+        <li>Ross Ice Shelf</li>
+        <li>South Pole</li>
+        <li>McMurdo Station</li>
+    </ul>
+</div>
+
+<div class="map-card">
+    <h2> Wildlife Hotspots</h2>
+    <ul>
+        <li>Penguin breeding colonies</li>
+        <li>Seal resting areas</li>
+        <li>Whale migration routes</li>
+    </ul>
+</div>
+
+<div class="btn-container">
+    <button class="info-btn" onclick="location.href='antarctica.html'">
+        ⬅ Back to Info
+    </button>
+    <button class="home-btn" onclick="location.href='index.html'">
+         Back to Home
+    </button>
+</div>
+
+</section>
+
+</body>
+</html>

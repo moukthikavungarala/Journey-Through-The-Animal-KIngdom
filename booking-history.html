@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Booking History</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#0b1120;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+width:80%;
+background:#020617;
+}
+
+th, td{
+border:1px solid white;
+padding:10px;
+}
+
+th{
+background:#1e3a8a;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#22c55e;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Your Booking History</h1>
+
+<table id="historyTable">
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Habitat</th>
+<th>Date</th>
+</tr>
+
+</table>
+
+<button onclick="goHome()">Back to Home</button>
+
+<script>
+
+let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+let table = document.getElementById("historyTable");
+
+bookings.forEach(function(b){
+
+let row = table.insertRow();
+
+row.insertCell(0).innerText = b.name;
+row.insertCell(1).innerText = b.email;
+row.insertCell(2).innerText = b.habitat;
+row.insertCell(3).innerText = b.date;
+
+});
+
+function goHome(){
+window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>

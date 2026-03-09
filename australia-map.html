@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Australia – Map</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #020617;
+    color: white;
+}
+
+header {
+    padding: 35px;
+    text-align: center;
+    background: linear-gradient(to right, #14532d, #15803d);
+}
+
+section {
+    padding: 40px;
+}
+
+.map-card {
+    background: #020617;
+    border: 1px solid #15803d;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+iframe {
+    width: 100%;
+    height: 400px;
+    border-radius: 15px;
+    border: none;
+}
+
+h2 {
+    color: #86efac;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+.btn-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.info-btn {
+    background: #22c55e;
+    color: black;
+}
+
+.home-btn {
+    background: #ef4444;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🗺 Australia Map</h1>
+    <p>Grasslands, outback routes, and wildlife zones</p>
+</header>
+
+<section>
+
+<div class="map-card">
+    <h2> Australia – Interactive Map</h2>
+    <iframe src="https://www.google.com/maps?q=Australia&output=embed"></iframe>
+</div>
+
+<div class="map-card">
+    <h2> Key Locations</h2>
+    <ul>
+        <li>Australian Outback</li>
+        <li>Kangaroo Island</li>
+        <li>Flinders Ranges</li>
+        <li>Simpson Desert grasslands</li>
+    </ul>
+</div>
+
+<div class="map-card">
+    <h2> Wildlife Hotspots</h2>
+    <ul>
+        <li>Kangaroo grazing zones</li>
+        <li>Emu migration routes</li>
+        <li>Dingo territories</li>
+    </ul>
+</div>
+
+<div class="btn-container">
+    <button class="info-btn" onclick="location.href='australia.html'">
+        ⬅ Back to Info
+    </button>
+    <button class="home-btn" onclick="location.href='index.html'">
+         Back to Home
+    </button>
+</div>
+
+</section>
+
+</body>
+</html>

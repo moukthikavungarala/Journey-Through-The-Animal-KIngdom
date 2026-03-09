@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Journey Through Animal Kingdom</title>
+
+<style>
+
+body{
+margin:0;
+font-family:"Segoe UI", Arial, sans-serif;
+background:#0b1120;
+color:white;
+}
+
+h1,h2{
+text-align:center;
+}
+
+header{
+padding:40px 20px;
+background:linear-gradient(to right,#1e3a8a,#0369a1);
+position:relative;
+}
+
+header h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+header p{
+font-size:18px;
+opacity:0.9;
+text-align:center;
+}
+
+.booking-btn{
+position:absolute;
+right:30px;
+top:30px;
+background:#22c55e;
+color:black;
+padding:10px 18px;
+border-radius:25px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.booking-btn:hover{
+background:#16a34a;
+}
+
+.habitat-section{
+padding:50px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:35px;
+}
+
+.habitat-card{
+position:relative;
+height:320px;
+border-radius:18px;
+overflow:hidden;
+cursor:pointer;
+transition:transform 0.3s ease,box-shadow 0.3s ease;
+}
+
+.habitat-card:hover{
+transform:scale(1.05);
+box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+.habitat-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(70%);
+}
+
+.habitat-content{
+position:absolute;
+bottom:0;
+width:100%;
+padding:20px;
+background:linear-gradient(to top,rgba(0,0,0,0.9),transparent);
+}
+
+.habitat-content h2{
+margin:0;
+font-size:24px;
+}
+
+.habitat-content p{
+font-size:14px;
+margin:6px 0;
+}
+
+.habitat-content button{
+margin-top:10px;
+padding:9px 18px;
+border:none;
+border-radius:25px;
+background:#22c55e;
+color:black;
+font-weight:bold;
+cursor:pointer;
+}
+
+.habitat-content button:hover{
+background:#16a34a;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.75);
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+.modal-box{
+background:#020617;
+width:90%;
+max-width:440px;
+padding:30px;
+border-radius:18px;
+text-align:center;
+animation:pop 0.3s ease;
+}
+
+@keyframes pop{
+from{transform:scale(0.8);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.modal-box p{
+font-size:15px;
+margin:8px 0;
+}
+
+.close-btn{
+margin-top:15px;
+padding:9px 22px;
+border:none;
+border-radius:25px;
+background:#ef4444;
+color:white;
+cursor:pointer;
+}
+
+.info-btn{
+margin-top:10px;
+padding:9px 22px;
+border:none;
+border-radius:25px;
+background:#3b82f6;
+color:white;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#020617;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<a href="booking-history.html" class="booking-btn">Booking History</a>
+
+<h1>Journey Through Animal Kingdom</h1>
+<p>Explore real-world habitats and the wildlife that lives there</p>
+
+</header>
+
+
+<section class="habitat-section">
+
+<div class="habitat-card">
+<img src="antaitica.jpg">
+<div class="habitat-content">
+<h2>Snow Habitat</h2>
+<p>Antarctica</p>
+<button onclick="openModal(
+'Snow Habitat',
+'Antarctica',
+'November to March',
+'Penguins, Seals, Orcas',
+'antarctica.html'
+)">Explore</button>
+</div>
+</div>
+
+<div class="habitat-card">
+<img src="sahara desert.jpg">
+<div class="habitat-content">
+<h2>Desert Habitat</h2>
+<p>Sahara Desert</p>
+<button onclick="openModal(
+'Desert Habitat',
+'Sahara Desert',
+'October to March',
+'Camel, Fennec Fox, Desert Lizard',
+'sahara.html'
+)">Explore</button>
+</div>
+</div>
+
+<div class="habitat-card">
+<img src="australia.jpg">
+<div class="habitat-content">
+<h2>Grassland Habitat</h2>
+<p>Australia</p>
+<button onclick="openModal(
+'Grassland Habitat',
+'Australian Grasslands',
+'May to September',
+'Kangaroo, Emu, Dingo',
+'australia.html'
+)">Explore</button>
+</div>
+</div>
+
+<div class="habitat-card">
+<img src="pacific ocean.jpg">
+<div class="habitat-content">
+<h2>Ocean Habitat</h2>
+<p>Pacific Ocean (Mariana Trench)</p>
+<button onclick="openModal(
+'Ocean Habitat',
+'Pacific Ocean – Mariana Trench',
+'Year-round',
+'Anglerfish, Giant Squid, Jellyfish',
+'pacific.html'
+)">Explore</button>
+</div>
+</div>
+
+<div class="habitat-card">
+<img src="amozon rain forest.jpg">
+<div class="habitat-content">
+<h2>Rainforest Habitat</h2>
+<p>Amazon Rainforest</p>
+<button onclick="openModal(
+'Rainforest Habitat',
+'Amazon Rainforest',
+'June to September',
+'Jaguar, Macaw, Sloth',
+'amazon.html'
+)">Explore</button>
+</div>
+</div>
+
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+
+<h2 id="modalTitle"></h2>
+
+<p><strong>Location:</strong> <span id="modalLocation"></span></p>
+<p><strong>Best Time to Visit:</strong> <span id="modalTime"></span></p>
+<p><strong>Animals Found:</strong> <span id="modalAnimals"></span></p>
+
+<button class="close-btn" onclick="goToBooking()">Safe Trip</button>
+<button class="info-btn" onclick="goToInfo()">Info</button>
+
+</div>
+</div>
+
+
+<script>
+
+let infoPage="";
+let habitatName="";
+
+function openModal(title,location,time,animals,page){
+
+document.getElementById("modalTitle").innerText=title;
+document.getElementById("modalLocation").innerText=location;
+document.getElementById("modalTime").innerText=time;
+document.getElementById("modalAnimals").innerText=animals;
+
+infoPage=page;
+habitatName=title;
+
+document.getElementById("modal").style.display="flex";
+
+}
+
+function goToInfo(){
+window.location.href=infoPage;
+}
+
+function goToBooking(){
+window.location.href="booking.html?habitat="+encodeURIComponent(habitatName);
+}
+
+</script>
+
+</body>
+</html>

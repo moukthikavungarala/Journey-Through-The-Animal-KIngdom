@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sahara Desert – Map</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #020617;
+    color: white;
+}
+
+header {
+    padding: 35px;
+    text-align: center;
+    background: linear-gradient(to right, #78350f, #92400e);
+}
+
+section {
+    padding: 40px;
+}
+
+.map-card {
+    background: #020617;
+    border: 1px solid #92400e;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+iframe {
+    width: 100%;
+    height: 400px;
+    border-radius: 15px;
+    border: none;
+}
+
+h2 {
+    color: #fbbf24;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+.btn-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.info-btn {
+    background: #f59e0b;
+    color: black;
+}
+
+.home-btn {
+    background: #ef4444;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🗺 Sahara Desert Map</h1>
+    <p>Oases, dunes, and wildlife regions</p>
+</header>
+
+<section>
+
+<div class="map-card">
+    <h2> Sahara Desert – Interactive Map</h2>
+    <iframe src="https://www.google.com/maps?q=Sahara%20Desert&output=embed"></iframe>
+</div>
+
+<div class="map-card">
+    <h2> Key Locations</h2>
+    <ul>
+        <li>Merzouga Dunes (Morocco)</li>
+        <li>Siwa Oasis (Egypt)</li>
+        <li>Hoggar Mountains (Algeria)</li>
+        <li>Tibesti Mountains (Chad)</li>
+    </ul>
+</div>
+
+<div class="map-card">
+    <h2> Wildlife Zones</h2>
+    <ul>
+        <li>Desert fox territories</li>
+        <li>Gazelle migration paths</li>
+        <li>Reptile-rich dune regions</li>
+    </ul>
+</div>
+
+<div class="btn-container">
+    <button class="info-btn" onclick="location.href='sahara.html'">
+        ⬅ Back to Info
+    </button>
+    <button class="home-btn" onclick="location.href='index.html'">
+         Back to Home
+    </button>
+</div>
+
+</section>
+
+</body>
+</html>
